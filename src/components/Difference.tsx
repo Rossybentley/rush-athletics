@@ -6,7 +6,6 @@ import {
   FiUsers,
   FiTarget,
   FiZap,
-  FiPlus,
 } from "react-icons/fi";
 import "../styles/difference.css";
 
@@ -73,15 +72,17 @@ export default function Difference() {
           </div>
 
           <div className="difference-sticker">
-            NO
-            <br />
-            LIMITS.
+  <span className="difference-sticker-text">
+    NO
+    <br />
+    LIMITS.
+  </span>
 
-            <FiPlus
-              className="difference-sticker-icon"
-              aria-hidden="true"
-            />
-          </div>
+  <FiArrowUpRight
+    className="difference-sticker-icon"
+    aria-hidden="true"
+  />
+</div>
         </motion.div>
 
         <div className="difference-content">

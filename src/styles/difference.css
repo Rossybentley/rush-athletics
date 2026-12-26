@@ -50,19 +50,40 @@
 
 .difference-sticker {
   position: absolute;
-  top: 35px;
-  right: -35px;
-  width: 115px;
-  height: 115px;
+  top: 10%;
+  right: -25px;
+  width: 145px;
+  height: 145px;
   border-radius: 50%;
   background: #ff6738;
-  color: white;
-  display: grid;
-  place-content: center;
+  color: #fff;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
   text-align: center;
-  font-size: 1.1rem;
+  transform: rotate(10deg);
+  z-index: 5;
+}
+
+.difference-sticker-text {
+  display: block;
+  font-size: 1.5rem;
   font-weight: 950;
-  transform: rotate(12deg);
+  line-height: 0.95;
+  text-align: center;
+}
+
+.difference-sticker-icon {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  color: #fff;
+  stroke-width: 2.8;
 }
 
 .difference-sticker span {
@@ -213,11 +234,19 @@
   }
 
   .difference-sticker {
-    width: 90px;
-    height: 90px;
+    width: 115px;
+    height: 115px;
     right: -10px;
+    gap: 6px;
+  }
+  .difference-sticker-text {
+    font-size: 1.15rem;
   }
 
+  .difference-sticker-icon {
+    width: 21px;
+    height: 21px;
+  }
   .difference-stats {
     padding: 25px 15px;
     gap: 12px;
