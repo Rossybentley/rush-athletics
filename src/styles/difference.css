@@ -1,0 +1,233 @@
+
+.rush-difference {
+  padding: 100px 7%;
+  background: #f7f6f0;
+  color: #171717;
+}
+
+.difference-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #d6d4ca;
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.difference-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 85px;
+  align-items: center;
+  padding: 90px 0;
+}
+
+.difference-image {
+  height: 750px;
+  position: relative;
+}
+
+.difference-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.difference-image-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  background: #d5ff35;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.difference-sticker {
+  position: absolute;
+  top: 35px;
+  right: -35px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: #ff6738;
+  color: white;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 950;
+  transform: rotate(12deg);
+}
+
+.difference-sticker span {
+  font-size: 1.4rem;
+}
+
+.difference-content h2 {
+  font-size: clamp(3.5rem, 6.5vw, 6.5rem);
+  line-height: 0.85;
+  letter-spacing: -5px;
+  font-weight: 950;
+}
+
+.difference-content h2 > span:not(.difference-highlight) {
+  color: transparent;
+  -webkit-text-stroke: 2px #171717;
+}
+
+.difference-highlight {
+  color: #304ffe;
+}
+
+.difference-intro {
+  max-width: 420px;
+  margin: 30px 0 40px;
+  color: #777;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.difference-benefits {
+  display: flex;
+  flex-direction: column;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 23px 0;
+  border-top: 1px solid #d6d4ca;
+  transition: padding 0.3s ease;
+}
+
+.benefit-item:hover {
+  padding-left: 10px;
+}
+
+.benefit-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #d5ff35;
+  font-size: 1.3rem;
+}
+
+.benefit-text {
+  flex: 1;
+}
+
+.benefit-text > span {
+  font-size: 0.6rem;
+  color: #304ffe;
+  font-weight: 900;
+}
+
+.benefit-text h3 {
+  font-size: 0.85rem;
+  font-weight: 950;
+  margin: 5px 0;
+}
+
+.benefit-text p {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #777;
+}
+
+.benefit-arrow {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+}
+
+.difference-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #304ffe;
+  padding: 45px;
+  gap: 30px;
+}
+
+.difference-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-right: 1px solid rgba(255,255,255,0.25);
+}
+
+.difference-stats > div:last-child {
+  border: none;
+}
+
+.difference-stats strong {
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1;
+  font-weight: 950;
+  color: #d5ff35;
+}
+
+.difference-stats span {
+  font-size: 0.65rem;
+  font-weight: 850;
+  letter-spacing: 1px;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .difference-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .difference-image {
+    height: 550px;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 500px) {
+  .rush-difference {
+    padding: 75px 5%;
+  }
+
+  .difference-header {
+    font-size: 0.55rem;
+    gap: 15px;
+  }
+
+  .difference-image {
+    height: 420px;
+  }
+
+  .difference-content h2 {
+    font-size: 3.6rem;
+    letter-spacing: -3px;
+  }
+
+  .difference-sticker {
+    width: 90px;
+    height: 90px;
+    right: -10px;
+  }
+
+  .difference-stats {
+    padding: 25px 15px;
+    gap: 12px;
+  }
+
+  .difference-stats strong {
+    font-size: 2.5rem;
+  }
+
+  .difference-stats span {
+    font-size: 0.5rem;
+  }
+}

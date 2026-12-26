@@ -1,0 +1,135 @@
+
+.rush-header {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+  background: #f7f6f0;
+}
+
+.rush-nav {
+  width: 100%;
+  min-height: 88px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+}
+
+.rush-logo {
+  font-size: 2rem;
+  font-weight: 950;
+  letter-spacing: -2px;
+  color: #171717;
+  text-decoration: none;
+}
+
+.rush-logo span {
+  color: #304ffe;
+}
+
+.rush-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+.rush-nav-links a {
+  color: #171717;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 650;
+  transition: color 0.2s ease;
+}
+
+.rush-nav-links a:hover {
+  color: #304ffe;
+}
+
+.rush-nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 22px;
+  background: #d5ff35;
+  color: #171717;
+  font-size: 0.8rem;
+  font-weight: 850;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.rush-nav-cta:hover {
+  background: #304ffe;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.rush-menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  font-size: 1.7rem;
+  cursor: pointer;
+  color: #171717;
+}
+
+.rush-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .rush-nav {
+    min-height: 76px;
+    padding: 0 5%;
+  }
+
+  .rush-nav-links,
+  .rush-nav-cta {
+    display: none;
+  }
+
+  .rush-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rush-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 15px 5% 30px;
+    background: #f7f6f0;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+  }
+
+  .rush-mobile-menu > a:not(.rush-mobile-cta) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+    color: #171717;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 750;
+  }
+
+  .rush-mobile-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 17px;
+    margin-top: 22px;
+    background: #d5ff35;
+    color: #171717;
+    font-weight: 850;
+    text-decoration: none;
+  }
+}
