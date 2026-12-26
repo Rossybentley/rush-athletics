@@ -6,16 +6,13 @@ import "../styles/experience.css";
 export default function Experience() {
   return (
     <section className="rush-experience" id="about">
-
       <div className="experience-top">
         <span>02 / THE RUSH EXPERIENCE</span>
         <span>MORE THAN FITNESS. IT'S A MOVEMENT.</span>
       </div>
 
       <div className="experience-grid">
-
         <div className="experience-content">
-
           <motion.h2
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -49,9 +46,8 @@ export default function Experience() {
 
           <a href="#programs" className="experience-link">
             DISCOVER OUR PHILOSOPHY
-            <FiArrowUpRight />
+            <FiArrowUpRight aria-hidden="true" />
           </a>
-
         </div>
 
         <motion.div
@@ -61,7 +57,6 @@ export default function Experience() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-
           <img
             src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1000"
             alt="RUSH fitness training environment"
@@ -69,23 +64,24 @@ export default function Experience() {
 
           <div className="experience-image-tag">
             <span>BUILT DIFFERENT.</span>
-            <FiArrowUpRight />
+            <FiArrowUpRight aria-hidden="true" />
           </div>
 
           <div className="experience-number">
             100%
             <span>YOUR JOURNEY</span>
           </div>
-
         </motion.div>
-
       </div>
 
       <div className="experience-bottom">
         <span>MOVE WITH PURPOSE.</span>
-        <span>GROW WITH RUSH. ↗</span>
-      </div>
 
+        <span className="experience-bottom-link">
+          GROW WITH RUSH.
+          <FiArrowUpRight aria-hidden="true" />
+        </span>
+      </div>
     </section>
   );
 }

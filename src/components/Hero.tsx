@@ -77,13 +77,15 @@ export default function Hero() {
           <span>BUILT TO MOVE</span>
         </div>
 
-        <div className="hero-sticker">
-          NO
-          <br />
-          EXCUSES
-          <br />
-          <span>↗</span>
-        </div>
+       <div className="hero-sticker">
+  <span className="sticker-text">
+    NO
+    <br />
+    EXCUSES
+  </span>
+
+  <FiArrowUpRight className="sticker-icon" />
+</div>
       </motion.div>
 
       <div className="hero-bottom">

@@ -73,7 +73,7 @@ function MembershipCard({
     >
       {plan.featured && (
         <div className="membership-popular">
-          <FiZap />
+          <FiZap aria-hidden="true" />
           MOST POPULAR
         </div>
       )}
@@ -97,7 +97,7 @@ function MembershipCard({
         className="membership-button"
       >
         CHOOSE {plan.name}
-        <FiArrowUpRight />
+        <FiArrowUpRight aria-hidden="true" />
       </a>
 
       <div className="membership-divider" />
@@ -110,7 +110,7 @@ function MembershipCard({
         {plan.features.map((feature) => (
           <li key={feature}>
             <span className="membership-check">
-              <FiCheck />
+              <FiCheck aria-hidden="true" />
             </span>
             {feature}
           </li>
@@ -159,7 +159,7 @@ export default function Membership() {
 
         <a href="#contact">
           READY TO GET STARTED?
-          <FiArrowUpRight />
+          <FiArrowUpRight aria-hidden="true" />
         </a>
       </div>
 

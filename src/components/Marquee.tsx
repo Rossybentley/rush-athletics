@@ -1,4 +1,5 @@
 
+import { FiStar } from "react-icons/fi";
 import "../styles/marquee.css";
 
 const messages = [
@@ -10,7 +11,10 @@ const messages = [
 
 export default function Marquee() {
   return (
-    <section className="rush-marquee" aria-label="Our fitness philosophy">
+    <section
+      className="rush-marquee"
+      aria-label="Our fitness philosophy"
+    >
       <div className="marquee-track">
         {[1, 2].map((copy) => (
           <div
@@ -21,7 +25,11 @@ export default function Marquee() {
             {messages.map((message) => (
               <div className="marquee-item" key={message}>
                 <span>{message}</span>
-                <span className="marquee-star">✳</span>
+
+                <FiStar
+                  className="marquee-star"
+                  aria-hidden="true"
+                />
               </div>
             ))}
           </div>

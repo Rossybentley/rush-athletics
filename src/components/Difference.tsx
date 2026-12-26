@@ -6,6 +6,7 @@ import {
   FiUsers,
   FiTarget,
   FiZap,
+  FiPlus,
 } from "react-icons/fi";
 import "../styles/difference.css";
 
@@ -43,14 +44,12 @@ const benefits = [
 export default function Difference() {
   return (
     <section className="rush-difference">
-
       <div className="difference-header">
         <span>04 / WHY RUSH?</span>
         <span>NOT YOUR AVERAGE FITNESS CLUB.</span>
       </div>
 
       <div className="difference-grid">
-
         <motion.div
           className="difference-image"
           initial={{ opacity: 0, x: -40 }}
@@ -61,23 +60,31 @@ export default function Difference() {
           <img
             src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200"
             alt="Athletes training in a modern fitness studio"
+            loading="lazy"
           />
 
           <div className="difference-image-caption">
             <span>THIS IS YOUR SPACE.</span>
-            <span>RUSH ATHLETICS ↗</span>
+
+            <span className="difference-brand">
+              RUSH ATHLETICS
+              <FiArrowUpRight aria-hidden="true" />
+            </span>
           </div>
 
           <div className="difference-sticker">
             NO
             <br />
             LIMITS.
-            <span>✳</span>
+
+            <FiPlus
+              className="difference-sticker-icon"
+              aria-hidden="true"
+            />
           </div>
         </motion.div>
 
         <div className="difference-content">
-
           <motion.h2
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -120,13 +127,14 @@ export default function Difference() {
                   <p>{benefit.description}</p>
                 </div>
 
-                <FiArrowUpRight className="benefit-arrow" />
+                <FiArrowUpRight
+                  className="benefit-arrow"
+                  aria-hidden="true"
+                />
               </motion.div>
             ))}
           </div>
-
         </div>
-
       </div>
 
       <div className="difference-stats">
@@ -145,7 +153,6 @@ export default function Difference() {
           <span>WAYS TO MOVE</span>
         </div>
       </div>
-
     </section>
   );
 }

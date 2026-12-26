@@ -211,3 +211,14 @@
     transition: none;
   }
 }
+.programs-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.programs-footer-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}

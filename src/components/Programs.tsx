@@ -1,5 +1,6 @@
 
 import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import "../styles/programs.css";
 
@@ -49,7 +50,6 @@ const programs = [
 export default function Programs() {
   return (
     <section className="rush-programs" id="programs">
-
       <div className="programs-heading">
         <div>
           <span className="programs-eyebrow">
@@ -81,10 +81,16 @@ export default function Programs() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
-            style={{ "--program-color": program.color } as React.CSSProperties}
+            style={
+              { "--program-color": program.color } as CSSProperties
+            }
           >
             <div className="program-image">
-              <img src={program.image} alt={program.title + " " + program.highlight} />
+              <img
+                src={program.image}
+                alt={`${program.title} ${program.highlight}`}
+                loading="lazy"
+              />
 
               <span className="program-number">
                 {program.number}
@@ -96,7 +102,7 @@ export default function Programs() {
 
               <div className="program-overlay">
                 <span>EXPLORE PROGRAM</span>
-                <FiArrowUpRight />
+                <FiArrowUpRight aria-hidden="true" />
               </div>
             </div>
 
@@ -111,8 +117,11 @@ export default function Programs() {
                 <p>{program.description}</p>
               </div>
 
-              <a href="#membership" aria-label={`Explore ${program.highlight}`}>
-                <FiArrowUpRight />
+              <a
+                href="#membership"
+                aria-label={`Explore ${program.highlight}`}
+              >
+                <FiArrowUpRight aria-hidden="true" />
               </a>
             </div>
           </motion.article>
@@ -121,9 +130,12 @@ export default function Programs() {
 
       <div className="programs-footer">
         <span>FIND YOUR STRENGTH. FIND YOUR RUSH.</span>
-        <span>04 PROGRAMS. INFINITE POSSIBILITIES. ↗</span>
-      </div>
 
+        <span className="programs-footer-link">
+          04 PROGRAMS. INFINITE POSSIBILITIES.
+          <FiArrowUpRight aria-hidden="true" />
+        </span>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,11 @@
 
 import { motion } from "framer-motion";
-import { FiStar, FiArrowUpRight } from "react-icons/fi";
+import type { CSSProperties } from "react";
+import {
+  FiStar,
+  FiArrowUpRight,
+  FiMessageSquare,
+} from "react-icons/fi";
 import "../styles/testimonials.css";
 
 type Testimonial = {
@@ -51,22 +56,31 @@ function TestimonialCard({
   return (
     <motion.article
       className="testimonial-card"
-      style={{
-        "--testimonial-color": testimonial.color,
-      } as React.CSSProperties}
+      style={
+        {
+          "--testimonial-color": testimonial.color,
+        } as CSSProperties
+      }
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
       whileHover={{ y: -8 }}
     >
-      <div className="testimonial-stars" aria-label="5 out of 5 stars">
+      <div
+        className="testimonial-stars"
+        role="img"
+        aria-label="5 out of 5 stars"
+      >
         {[1, 2, 3, 4, 5].map((star) => (
-          <FiStar key={star} />
+          <FiStar key={star} aria-hidden="true" />
         ))}
       </div>
 
-      <span className="testimonial-quote-mark">"</span>
+      <FiMessageSquare
+        className="testimonial-quote-mark"
+        aria-hidden="true"
+      />
 
       <p className="testimonial-quote">
         {testimonial.quote}
@@ -86,7 +100,10 @@ function TestimonialCard({
           <span>{testimonial.role}</span>
         </div>
 
-        <FiArrowUpRight className="testimonial-arrow" />
+        <FiArrowUpRight
+          className="testimonial-arrow"
+          aria-hidden="true"
+        />
       </div>
     </motion.article>
   );
@@ -95,9 +112,7 @@ function TestimonialCard({
 export default function Testimonials() {
   return (
     <section className="rush-testimonials" id="testimonials">
-
       <div className="testimonials-heading">
-
         <div>
           <span className="testimonials-eyebrow">
             06 / THE PEOPLE MAKE THE RUSH
@@ -115,7 +130,6 @@ export default function Testimonials() {
           Meet the people who make the RUSH community
           what it is.
         </p>
-
       </div>
 
       <div className="testimonials-grid">
@@ -132,10 +146,10 @@ export default function Testimonials() {
         <span>EVERY BODY HAS A STORY.</span>
 
         <a href="#membership">
-          START YOURS <FiArrowUpRight />
+          START YOURS
+          <FiArrowUpRight aria-hidden="true" />
         </a>
       </div>
-
     </section>
   );
 }

@@ -166,3 +166,14 @@
     font-size: 0.55rem;
   }
 }
+.experience-bottom-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.experience-bottom-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
