@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Programs from "./components/Programs";
@@ -15,7 +16,7 @@ function App() {
   const [selectedPlan, setSelectedPlan] = useState("");
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <main>
         <Hero />
@@ -28,7 +29,7 @@ function App() {
           selectedPlan={selectedPlan}
         />
       </main>
-    </>
+    </MotionConfig>
   );
 }
 
