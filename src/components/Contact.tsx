@@ -1,15 +1,5 @@
-
-import { useState, type FormEvent, type ChangeEvent } from "react";
-import { motion } from "framer-motion";
-import {
-  FiArrowUpRight,
-  FiArrowUp,
-  FiInstagram,
-  FiFacebook,
-  FiTwitter,
-  FiCheckCircle,
-} from "react-icons/fi";
-
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
 import "../styles/contact.css";
 
 type ContactForm = {
@@ -19,6 +9,11 @@ type ContactForm = {
   message: string;
 };
 
+type ContactProps = {
+  selectedProgram: string;
+  selectedPlan: string;
+};
+
 const initialForm: ContactForm = {
   name: "",
   email: "",
@@ -26,32 +21,37 @@ const initialForm: ContactForm = {
   message: "",
 };
 
-export default function Contact() {
+export default function Contact({ selectedProgram, selectedPlan }: ContactProps) {
   const [formData, setFormData] = useState<ContactForm>(initialForm);
-  const [submitted, setSubmitted] = useState(false);
+  const [emailDraftCreated, setEmailDraftCreated] = useState(false);
+
+  useEffect(() => {
+    if (!selectedProgram) return;
+    setFormData((previous) => ({ ...previous, program: selectedProgram }));
+  }, [selectedProgram]);
+
+  useEffect(() => {
+    if (selectedPlan && !selectedProgram) {
+      setFormData((previous) => ({ ...previous, program: "Membership" }));
+    }
+  }, [selectedPlan, selectedProgram]);
 
   const handleChange = (
-    event: ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = event.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
+    setFormData((previous) => ({ ...previous, [name]: value }));
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const subject = encodeURIComponent("New RUSH Membership Enquiry");
-
+    const subject = encodeURIComponent("RUSH Athletics enquiry");
     const body = encodeURIComponent(
       `Name: ${formData.name}
 Email: ${formData.email}
-Program: ${formData.program}
+Programme: ${formData.program}
+Membership plan: ${selectedPlan || "Not selected"}
 
 Message:
 ${formData.message}`
@@ -59,94 +59,60 @@ ${formData.message}`
 
     window.location.href =
       `mailto:hello@rushathletics.com?subject=${subject}&body=${body}`;
+    setEmailDraftCreated(true);
+  };
 
-    setSubmitted(true);
+  const resetForm = () => {
+    setEmailDraftCreated(false);
+    setFormData({ ...initialForm, program: selectedProgram || (selectedPlan ? "Membership" : "") });
   };
 
   return (
     <section className="rush-contact" id="contact">
       <div className="contact-hero">
-        <span className="contact-eyebrow">
-          07 / YOUR NEXT CHAPTER STARTS HERE
-        </span>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          READY
-          <br />
-          TO MAKE
-          <br />
-          <span>YOUR</span>
-          <br />
-          <span className="contact-highlight">MOVE?</span>
-        </motion.h2>
-
-        <p>
-          Stop waiting for the perfect moment.
-          Your journey starts with one decision.
-          Let's make it happen.
-        </p>
-
+        <span className="contact-eyebrow">CONTACT RUSH</span>
+        <h2>READY TO JOIN RUSH?</h2>
+        <p>Ask us about a membership or training programme.</p>
         <a href="#contact-form" className="contact-main-cta">
-          LET'S GET MOVING
-          <FiArrowUpRight aria-hidden="true" />
+          MAKE AN ENQUIRY <FiArrowUpRight aria-hidden="true" />
         </a>
-
-        <div className="contact-decoration">R.</div>
       </div>
 
       <div className="contact-form-section" id="contact-form">
         <div className="contact-form-heading">
-          <span>LET'S TALK FITNESS.</span>
-
-          <h3>
-            TAKE THE
-            <br />
-            <span>FIRST STEP.</span>
-          </h3>
-
-          <p>
-            Tell us a little about yourself.
-            We'll help you find the right place to start.
-          </p>
+          <span>ENQUIRY</span>
+          <h3>HOW CAN WE <span>HELP?</span></h3>
+          <p>Send us your details and what you would like to know.</p>
         </div>
 
         <div className="contact-form-wrapper">
-          {submitted ? (
-            <div className="contact-success">
+          {emailDraftCreated ? (
+            <div className="contact-success" role="status" aria-live="polite">
               <FiCheckCircle aria-hidden="true" />
-
-              <h3>Your email draft is ready!</h3>
-
+              <h3>Continue in your email app</h3>
               <p>
-                If your email application opened, review and send
-                your enquiry to complete the process.
+                Your email app should open with this enquiry filled in. Review it and press Send to complete your enquiry. Your message has not been sent yet.
               </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  setFormData(initialForm);
-                }}
-              >
-                SEND ANOTHER ENQUIRY
-              </button>
+              <p>
+                Didn't open? Email <a href="mailto:hello@rushathletics.com">hello@rushathletics.com</a> instead.
+              </p>
+              <button type="button" onClick={resetForm}>CREATE ANOTHER ENQUIRY</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <div className="contact-input-group">
-                <label htmlFor="name">YOUR NAME</label>
+              {selectedPlan && (
+                <p className="contact-selection" aria-live="polite">
+                  Selected membership: <strong>{selectedPlan}</strong>
+                </p>
+              )}
 
+              <div className="contact-input-group">
+                <label htmlFor="name">Name</label>
                 <input
                   id="name"
                   name="name"
                   type="text"
-                  placeholder="Enter your name"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -154,13 +120,12 @@ ${formData.message}`
               </div>
 
               <div className="contact-input-group">
-                <label htmlFor="email">EMAIL ADDRESS</label>
-
+                <label htmlFor="email">Email address</label>
                 <input
                   id="email"
                   name="email"
                   type="email"
-                  placeholder="you@example.com"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -168,8 +133,7 @@ ${formData.message}`
               </div>
 
               <div className="contact-input-group">
-                <label htmlFor="program">WHAT INTERESTS YOU?</label>
-
+                <label htmlFor="program">What are you interested in?</label>
                 <select
                   id="program"
                   name="program"
@@ -177,26 +141,20 @@ ${formData.message}`
                   onChange={handleChange}
                   required
                 >
-                  <option value="">Choose a program</option>
-                  <option value="Strength & Conditioning">
-                    Strength & Conditioning
-                  </option>
+                  <option value="">Choose an option</option>
+                  <option value="Strength & Conditioning">Strength & Conditioning</option>
                   <option value="HIIT & Cardio">HIIT & Cardio</option>
                   <option value="Yoga & Mobility">Yoga & Mobility</option>
-                  <option value="Personal Training">
-                    Personal Training
-                  </option>
+                  <option value="Personal Training">Personal Training</option>
                   <option value="Membership">Membership</option>
                 </select>
               </div>
 
               <div className="contact-input-group">
-                <label htmlFor="message">TELL US MORE</label>
-
+                <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="What are your fitness goals?"
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
@@ -205,13 +163,8 @@ ${formData.message}`
               </div>
 
               <button type="submit" className="contact-submit">
-                SEND YOUR ENQUIRY
-                <FiArrowUpRight aria-hidden="true" />
+                OPEN EMAIL DRAFT <FiArrowUpRight aria-hidden="true" />
               </button>
-
-              <p className="contact-form-note">
-                Your next chapter starts with a conversation.
-              </p>
             </form>
           )}
         </div>
@@ -220,57 +173,28 @@ ${formData.message}`
       <footer className="rush-footer">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#" className="footer-logo">
-              RUSH<span>.</span>
-            </a>
-
-            <p>
-              More than a workout.
-              A whole new relationship with movement.
-            </p>
+            <a href="#top" className="footer-logo">RUSH<span>.</span></a>
+            <p>Fitness in motion.</p>
           </div>
 
           <div className="footer-column">
             <h4>EXPLORE</h4>
-            <a href="#about">Our Story</a>
             <a href="#programs">Programs</a>
             <a href="#membership">Membership</a>
-            <a href="#testimonials">Community</a>
+            <a href="#why-rush">Why RUSH</a>
           </div>
 
           <div className="footer-column">
-            <h4>CONNECT</h4>
-            <a href="mailto:hello@rushathletics.com">Email Us</a>
-            <a href="#contact-form">Join RUSH</a>
-            <a href="#contact">Get Started</a>
-          </div>
-
-          <div className="footer-column">
-            <h4>FOLLOW US</h4>
-
-            <div className="footer-socials">
-              <a href="https://instagram.com" aria-label="Instagram">
-                <FiInstagram aria-hidden="true" />
-              </a>
-
-              <a href="https://facebook.com" aria-label="Facebook">
-                <FiFacebook aria-hidden="true" />
-              </a>
-
-              <a href="https://x.com" aria-label="X">
-                <FiTwitter aria-hidden="true" />
-              </a>
-            </div>
+            <h4>CONTACT</h4>
+            <a href="mailto:hello@rushathletics.com">hello@rushathletics.com</a>
+            <a href="#contact-form">Make an enquiry</a>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 RUSH ATHLETICS. ALL RIGHTS RESERVED.</span>
-          <span>BUILT TO MOVE. DESIGNED TO INSPIRE.</span>
-
-          <a href="#" aria-label="Back to top">
-            BACK TO TOP
-            <FiArrowUp aria-hidden="true" />
+          <span>© {new Date().getFullYear()} RUSH ATHLETICS.</span>
+          <a href="#top" aria-label="Back to top">
+            BACK TO TOP <FiArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </footer>
