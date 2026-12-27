@@ -1,10 +1,5 @@
-
 import { motion } from "framer-motion";
-import {
-  FiArrowUpRight,
-  FiCheck,
-  FiZap,
-} from "react-icons/fi";
+import { FiArrowUpRight, FiCheck } from "react-icons/fi";
 import "../styles/membership.css";
 
 type MembershipPlan = {
@@ -18,7 +13,7 @@ type MembershipPlan = {
 const plans: MembershipPlan[] = [
   {
     name: "STARTER",
-    description: "Your first step towards a stronger you.",
+    description: "A flexible way to get started.",
     price: "25,000",
     features: [
       "8 gym sessions monthly",
@@ -29,7 +24,7 @@ const plans: MembershipPlan[] = [
   },
   {
     name: "UNLIMITED",
-    description: "For those ready to make movement a lifestyle.",
+    description: "For regular training throughout the month.",
     price: "45,000",
     featured: true,
     features: [
@@ -42,7 +37,7 @@ const plans: MembershipPlan[] = [
   },
   {
     name: "ELITE",
-    description: "A more personal approach to your fitness goals.",
+    description: "More personal support for your goals.",
     price: "75,000",
     features: [
       "Everything in Unlimited",
@@ -54,35 +49,23 @@ const plans: MembershipPlan[] = [
   },
 ];
 
-function MembershipCard({
-  plan,
-  index,
-}: {
+type MembershipCardProps = {
   plan: MembershipPlan;
   index: number;
-}) {
+  onSelectPlan: (plan: string) => void;
+};
+
+function MembershipCard({ plan, index, onSelectPlan }: MembershipCardProps) {
   return (
     <motion.article
-      className={`membership-card ${
-        plan.featured ? "membership-featured" : ""
-      }`}
-      initial={{ opacity: 0, y: 35 }}
+      className={`membership-card ${plan.featured ? "membership-featured" : ""}`}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
+      transition={{ duration: 0.35, delay: index * 0.06 }}
     >
-      {plan.featured && (
-        <div className="membership-popular">
-          <FiZap aria-hidden="true" />
-          MOST POPULAR
-        </div>
-      )}
-
       <div className="membership-card-top">
-        <span className="membership-plan-name">
-          {plan.name}
-        </span>
-
+        <span className="membership-plan-name">{plan.name}</span>
         <p>{plan.description}</p>
       </div>
 
@@ -93,19 +76,16 @@ function MembershipCard({
       </div>
 
       <a
-        href="#contact"
+        href="#contact-form"
         className="membership-button"
+        onClick={() => onSelectPlan(plan.name)}
       >
-        CHOOSE {plan.name}
+        ASK ABOUT {plan.name}
         <FiArrowUpRight aria-hidden="true" />
       </a>
 
       <div className="membership-divider" />
-
-      <span className="membership-includes">
-        WHAT'S INCLUDED
-      </span>
-
+      <span className="membership-includes">INCLUDED</span>
       <ul>
         {plan.features.map((feature) => (
           <li key={feature}>
@@ -120,28 +100,23 @@ function MembershipCard({
   );
 }
 
-export default function Membership() {
-  return (
-    <section className="rush-membership" id="membership">
+type MembershipProps = {
+  onSelectPlan: (plan: string) => void;
+};
 
+export default function Membership({ onSelectPlan }: MembershipProps) {
+  return (
+    <section className="rush-membership" id="membership" aria-labelledby="membership-title">
       <div className="membership-heading">
         <div>
-          <span className="membership-eyebrow">
-            05 / YOUR NEXT MOVE
-          </span>
-
-          <h2>
-            INVEST IN
+          <span className="membership-eyebrow">MEMBERSHIP</span>
+          <h2 id="membership-title">
+            CHOOSE YOUR
             <br />
-            <span>YOURSELF.</span>
+            <span>PLAN.</span>
           </h2>
         </div>
-
-        <p>
-          Your fitness journey deserves the right
-          environment. Find a membership that
-          matches your goals and start moving.
-        </p>
+        <p>Compare plans and choose the access that works for you.</p>
       </div>
 
       <div className="membership-grid">
@@ -150,19 +125,10 @@ export default function Membership() {
             key={plan.name}
             plan={plan}
             index={index}
+            onSelectPlan={onSelectPlan}
           />
         ))}
       </div>
-
-      <div className="membership-footer">
-        <span>YOUR JOURNEY. YOUR RULES.</span>
-
-        <a href="#contact">
-          READY TO GET STARTED?
-          <FiArrowUpRight aria-hidden="true" />
-        </a>
-      </div>
-
     </section>
   );
 }
