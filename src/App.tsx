@@ -15,13 +15,23 @@ function App() {
   const [selectedProgram, setSelectedProgram] = useState("");
   const [selectedPlan, setSelectedPlan] = useState("");
 
+  const handleProgramSelect = (program: string) => {
+    setSelectedProgram(program);
+    setSelectedPlan("");
+  };
+
+  const handlePlanSelect = (plan: string) => {
+    setSelectedPlan(plan);
+    setSelectedProgram("");
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <Navbar />
       <main>
         <Hero />
-        <Programs onSelectProgram={setSelectedProgram} />
-        <Membership onSelectPlan={setSelectedPlan} />
+        <Programs onSelectProgram={handleProgramSelect} />
+        <Membership onSelectPlan={handlePlanSelect} />
         <Difference />
         <Testimonials />
         <Contact
