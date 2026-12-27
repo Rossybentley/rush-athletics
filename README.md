@@ -1,46 +1,75 @@
-# RUSH ATHLETICS
+# React + TypeScript + Vite
 
-RUSH ATHLETICS is a fitness brand website built with React, TypeScript and Vite.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Development
+Currently, two official plugins are available:
 
-Install dependencies and start the local development server:
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-```bash
-npm install
-npm run dev
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
 
-## Quality checks
+You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```bash
-npm run lint
-npm run build
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+
 ```
-
-## Application structure
-
-- `src/components/Navbar.tsx` — site navigation
-- `src/components/Hero.tsx` — brand introduction and primary actions
-- `src/components/Programs.tsx` — training programme selection
-- `src/components/Membership.tsx` — membership comparison
-- `src/components/Difference.tsx` — reasons to train with RUSH
-- `src/components/Testimonials.tsx` — member stories
-- `src/components/Contact.tsx` — membership and programme enquiries
-
-The homepage is organised around programme discovery, membership comparison and enquiry. Programme and plan selections are carried into the enquiry form.
-
-## Business content to confirm before publishing
-
-The following values are currently maintained in the frontend source and should be confirmed by the business owner:
-
-- Membership prices and included benefits.
-- The enquiry email address.
-- Member names, quotes and image permissions.
-- Gym location, opening hours and contact channels.
-
-The enquiry form opens a pre-filled email draft. It does not submit the enquiry to a server; the visitor must send the email from their email application.
-
-## Deployment
-
-Deployment and hosting configuration are intentionally outside the scope of the UI redesign. Review and merge changes through the normal repository workflow before publishing.
